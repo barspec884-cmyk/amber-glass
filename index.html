@@ -16,6 +16,11 @@ header::before,header::after{content:'';display:block;height:2px;background:line
 .gl-btn{padding:5px 12px;font-size:.68rem;font-weight:700;border:1.5px solid var(--amber);background:#fff;color:var(--amber);border-radius:4px;cursor:pointer;transition:.2s;letter-spacing:.05em;}
 .gl-btn.active{background:var(--amber);color:#fff;}
 .gl-btn:not(.active):hover{background:rgba(200,136,42,.1);}
+.section-header{flex-wrap:wrap;row-gap:8px;}
+.section-title{min-width:0;}
+.lang-toggle{margin-left:auto;display:flex;gap:5px;align-items:center;}
+.section-header .gl-btn{padding:4px 11px;font-size:.64rem;}
+@media(max-width:420px){.section-header .gl-btn{padding:4px 9px;font-size:.6rem;}}
 .subtitle{font-size:.72rem;letter-spacing:.4em;color:var(--deep);margin-bottom:10px;text-transform:uppercase;font-weight:700;}
 h1{font-family:'Shippori Mincho',serif;font-size:clamp(1.5rem,6vw,2.2rem);letter-spacing:.15em;color:var(--deep);}
 h1 span{color:var(--amber);text-shadow:1px 1px 0px rgba(255,255,255,0.8);}
@@ -68,6 +73,10 @@ footer{text-align:center;margin-top:60px;padding-top:20px;border-top:1px solid r
   <div class="section-header" onclick="toggleSection(this)">
 
     <div class="section-title" id="ui-t00">使用グラス<small>Glassware — テイスティングに使うグラスを選択</small></div>
+    <div class="lang-toggle" onclick="event.stopPropagation()">
+      <button type="button" class="gl-btn active" data-lang="ja" onclick="setLang('ja')">日本語</button>
+      <button type="button" class="gl-btn" data-lang="en" onclick="setLang('en')">ENGLISH</button>
+    </div>
 
   </div>
   <div class="section-body" style="display:block;">
@@ -266,7 +275,7 @@ function refreshAll(){
   renderGlassPreview();
   renderGlassGrid();
   document.querySelectorAll('.gl-btn').forEach(b=>{
-    b.classList.toggle('active',b.textContent.trim()===(LANG==='ja'?'JP':'EN'));
+    b.classList.toggle('active',b.dataset.lang===LANG);
   });
 }
 
