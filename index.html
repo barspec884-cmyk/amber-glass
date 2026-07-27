@@ -35,6 +35,16 @@ h1 span{color:var(--amber);text-shadow:1px 1px 0px rgba(255,255,255,0.8);}
 .toggle-icon{margin-left:auto;color:var(--amber-light);transition:.3s;}
 .section-body{padding:20px 22px;display:none;}
 .section-hint{font-size:.78rem;color:var(--smoke);margin-bottom:14px;line-height:1.6;}
+.selection-notice{
+  margin:-4px 0 14px;
+  padding:9px 12px;
+  background:rgba(200,136,42,.08);
+  border-left:3px solid var(--amber);
+  border-radius:0 4px 4px 0;
+  color:var(--smoke);
+  font-size:.72rem;
+  line-height:1.6;
+}
 .add-free-btn{background:var(--deep);color:var(--amber-light);border:none;padding:11px 14px;border-radius:8px;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.2s;}
 .add-free-btn:active{background:var(--amber);color:#fff;}
 @keyframes tagPop{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
@@ -81,8 +91,9 @@ footer{text-align:center;margin-top:60px;padding-top:20px;border-top:1px solid r
   </div>
   <div class="section-body" style="display:block;">
     <p class="section-hint" id="ui-sh00">テイスティングに使用するグラスを選んでください。グラスの形状は香りの立ち方に大きく影響します。</p>
+    <div class="selection-notice" id="ui-selection-notice">※グラスの選択はこのページ内のみです。元のアプリには反映されません。</div>
     <div class="glass-selected-preview" id="glassPreview">
-      <div class="glass-empty-state" id="ui-glass-empty">未選択 — 下のグラスから1つ選んでください</div>
+      <div class="glass-empty-state" id="ui-glass-empty">未選択 — 下のグラスを選ぶと、特徴と香りへの影響が表示されます</div>
     </div>
     <div class="glass-grid" id="glassGrid"></div>
     <div style="display:flex;gap:8px;margin-top:14px;">
@@ -214,7 +225,7 @@ function renderGlassPreview(){
   const preview=document.getElementById('glassPreview');
   const g=GLASSES.find(x=>x.code===selectedGlassCode);
   if(!g){
-    const emptyText=LANG==='ja'?'未選択 — 下のグラスから1つ選んでください':'Not selected — choose a glass below';
+    const emptyText=LANG==='ja'?'未選択 — 下のグラスを選ぶと、特徴と香りへの影響が表示されます':'Not selected — choose a glass below';
     preview.innerHTML=`<div class="glass-empty-state">${emptyText}</div>`;
     return;
   }
@@ -251,6 +262,7 @@ const UI={
     cat0:'🥃 グラスを選ぶ',
     t00:'使用グラス<small>Glassware — テイスティングに使うグラスを選択</small>',
     sh00:'テイスティングに使用するグラスを選んでください。グラスの形状は香りの立ち方に大きく影響します。',
+    selectionNotice:'※グラスの選択はこのページ内のみです。元のアプリには反映されません。',
     glassReset:'リセット',
   },
   en:{
@@ -258,6 +270,7 @@ const UI={
     cat0:'🥃 Choose Your Glass',
     t00:'Glassware<small>Select the glass for your tasting session</small>',
     sh00:'Choose the glass you are using. Glass shape significantly affects how aromas are delivered.',
+    selectionNotice:'Selections made on this page are not reflected in the original app.',
     glassReset:'Reset',
   }
 };
@@ -271,6 +284,7 @@ function refreshAll(){
   setText('ui-cat0',u.cat0);
   setHtml('ui-t00',u.t00);
   setText('ui-sh00',u.sh00);
+  setText('ui-selection-notice',u.selectionNotice);
   setText('ui-glass-reset',u.glassReset);
   renderGlassPreview();
   renderGlassGrid();
